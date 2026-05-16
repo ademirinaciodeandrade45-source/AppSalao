@@ -1,0 +1,240 @@
+
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fashion Controll - App</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #d63384; 
+            --secondary: #9c27b0; 
+            --accent: #39FF14; 
+            --dark: #121212;
+            --glass: rgba(255, 255, 255, 0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+
+        body {
+            background: linear-gradient(135deg, var(--secondary), #2a0a4d);
+            color: white;
+            min-height: 100vh;
+        }
+
+        /* Splash Screen */
+        #splash {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--dark); display: flex; flex-direction: column;
+            justify-content: center; align-items: center; z-index: 1000; transition: 0.8s;
+        }
+
+        /* App Container */
+        .app-container { max-width: 500px; margin: 0 auto; padding-bottom: 100px; }
+
+        header {
+            text-align: center; padding: 25px 20px;
+            background: var(--glass); backdrop-filter: blur(15px);
+            border-bottom: 2px solid var(--accent);
+        }
+
+        #app-title { color: var(--accent); text-transform: uppercase; letter-spacing: 2px; font-size: 1.5rem; }
+
+        /* Galeria de Trabalhos */
+        .gallery-section { padding: 20px 0; }
+        .gallery-title { padding-left: 20px; margin-bottom: 10px; font-size: 0.9rem; color: var(--accent); }
+        .gallery-container {
+            display: flex; overflow-x: auto; gap: 15px; padding: 0 20px;
+            scrollbar-width: none; /* Firefox */
+        }
+        .gallery-container::-webkit-scrollbar { display: none; } /* Chrome/Safari */
+        
+        .gallery-item {
+            min-width: 140px; height: 180px; background: var(--glass);
+            border-radius: 15px; overflow: hidden; border: 1px solid rgba(255,255,255,0.2);
+        }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* Views e Cards */
+        .view { display: none; padding: 15px; animation: slideUp 0.4s ease; }
+        .view.active { display: block; }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        .card {
+            background: var(--glass); padding: 20px; border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.1); margin-bottom: 20px;
+            backdrop-filter: blur(5px);
+        }
+
+        .services-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .service-card {
+            background: rgba(255,255,255,0.05); padding: 15px; border-radius: 15px;
+            text-align: center; cursor: pointer; border: 2px solid transparent; transition: 0.3s;
+        }
+        .service-card.selected { border-color: var(--accent); background: rgba(57, 255, 20, 0.15); transform: scale(1.05); }
+        .service-card i { font-size: 1.4rem; color: var(--accent); margin-bottom: 8px; }
+
+        input, select {
+            width: 100%; padding: 14px; margin: 8px 0; border-radius: 12px;
+            border: none; background: white; color: #333; font-weight: 500;
+        }
+
+        .btn-whatsapp {
+            background: #25d366; color: white; border: none; width: 100%;
+            padding: 16px; border-radius: 12px; font-weight: bold;
+            display: flex; justify-content: center; align-items: center; gap: 10px;
+            margin-top: 15px; box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+        }
+
+        /* Nav Inferior */
+        .bottom-nav {
+            position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+            width: 100%; max-width: 500px; background: rgba(18,18,18,0.95);
+            display: flex; justify-content: space-around; padding: 15px 0;
+            border-top: 1px solid var(--glass); backdrop-filter: blur(10px);
+        }
+        .nav-item { color: white; opacity: 0.4; font-size: 1.5rem; transition: 0.3s; }
+        .nav-item.active { color: var(--accent); opacity: 1; }
+    </style>
+</head>
+<body>
+
+    <div id="splash">
+        <img src="https://i.ibb.co/LzdXp9P/1000246592.jpg" style="width: 120px; border-radius: 50%; border: 3px solid var(--accent);">
+        <h2 style="color: var(--accent); margin-top: 15px;">Fashion Controll</h2>
+    </div>
+
+    <div class="app-container">
+        <header>
+            <h2 id="app-title">Fashion Controll</h2>
+        </header>
+
+        <div id="view-home" class="view active">
+            
+            <div class="gallery-section">
+                <p class="gallery-title"><i class="fas fa-camera"></i> NOSSOS TRABALHOS</p>
+                <div class="gallery-container">
+                    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=200" alt="Cabelo"></div>
+                    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1600948836101-f9ffda59d250?auto=format&fit=crop&w=200" alt="Unhas"></div>
+                    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=200" alt="Salão"></div>
+                    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=200" alt="Corte"></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Escolha um serviço:</h3><br>
+                <div class="services-grid">
+                    <div class="service-card" onclick="selectService(this, 'Corte Feminino', 60)">
+                        <i class="fas fa-cut"></i><p>Corte</p>
+                    </div>
+                    <div class="service-card" onclick="selectService(this, 'Escova/Hidra', 90)">
+                        <i class="fas fa-wind"></i><p>Escova</p>
+                    </div>
+                    <div class="service-card" onclick="selectService(this, 'Manicure', 40)">
+                        <i class="fas fa-hand-sparkles"></i><p>Unhas</p>
+                    </div>
+                    <div class="service-card" onclick="selectService(this, 'Mechas', 250)">
+                        <i class="fas fa-magic"></i><p>Mechas</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Agendar Horário:</h3>
+                <input type="text" id="client-name" placeholder="Nome da cliente">
+                <input type="date" id="book-date">
+                <select id="book-time">
+                    <option value="">Selecione o horário</option>
+                    <option>09:00</option><option>10:30</option><option>14:00</option><option>16:30</option>
+                </select>
+                
+                <button class="btn-whatsapp" onclick="sendBooking()">
+                    <i class="fab fa-whatsapp"></i> CONFIRMAR NO WHATSAPP
+                </button>
+            </div>
+        </div>
+
+        <div id="view-profile" class="view">
+            <div class="card">
+                <h3 style="text-align: center;"><i class="fas fa-cog"></i> Configurações</h3><br>
+                <label>WhatsApp da Empresa (com DDD):</label>
+                <input type="number" id="company-whatsapp" placeholder="Ex: 47963553319">
+                
+                <label>Nome do Salão:</label>
+                <input type="text" id="company-name" placeholder="Ex: Fashion Controll">
+
+                <button onclick="saveSettings()" style="width:100%; padding:15px; background:var(--accent); border:none; border-radius:12px; font-weight:bold; margin-top:10px;">
+                    SALVAR ALTERAÇÕES
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <nav class="bottom-nav">
+        <div class="nav-item active" onclick="switchView('view-home', this)"><i class="fas fa-home"></i></div>
+        <div class="nav-item" onclick="switchView('view-profile', this)"><i class="fas fa-user-cog"></i></div>
+    </nav>
+
+    <script>
+        // Inicialização
+        window.onload = () => {
+            setTimeout(() => { document.getElementById('splash').style.opacity = '0'; 
+            setTimeout(() => document.getElementById('splash').style.display = 'none', 600); }, 2000);
+
+            const savedPhone = localStorage.getItem('fc_whatsapp');
+            const savedName = localStorage.getItem('fc_name');
+            if(savedPhone) document.getElementById('company-whatsapp').value = savedPhone;
+            if(savedName) {
+                document.getElementById('company-name').value = savedName;
+                document.getElementById('app-title').innerText = savedName;
+            }
+        };
+
+        let selectedSvc = "";
+        let selectedPrice = 0;
+
+        function switchView(viewId, navEl) {
+            document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            document.getElementById(viewId).classList.add('active');
+            navEl.classList.add('active');
+        }
+
+        function selectService(el, name, price) {
+            document.querySelectorAll('.service-card').forEach(c => c.classList.remove('selected'));
+            el.classList.add('selected');
+            selectedSvc = name;
+            selectedPrice = price;
+        }
+
+        function saveSettings() {
+            const phone = document.getElementById('company-whatsapp').value;
+            const name = document.getElementById('company-name').value;
+            localStorage.setItem('fc_whatsapp', phone);
+            localStorage.setItem('fc_name', name);
+            document.getElementById('app-title').innerText = name || "Fashion Controll";
+            alert("Configurações salvas!");
+            switchView('view-home', document.querySelector('.fa-home').parentElement);
+        }
+
+        function sendBooking() {
+            const client = document.getElementById('client-name').value;
+            const date = document.getElementById('book-date').value;
+            const time = document.getElementById('book-time').value;
+            const companyPhone = localStorage.getItem('fc_whatsapp');
+
+            if(!companyPhone) { alert("Configure o WhatsApp no menu de perfil primeiro!"); return; }
+            if(!client || !date || !time || !selectedSvc) { alert("Preencha todos os campos!"); return; }
+
+            const text = `*FASHION CONTROLL - NOVO AGENDAMENTO*%0A%0A` +
+                         `*Serviço:* ${selectedSvc}%0A` +
+                         `*Cliente:* ${client}%0A` +
+                         `*Data:* ${date}%0A` +
+                         `*Hora:* ${time}%0A` +
+                         `*Valor:* R$ ${selectedPrice},00`;
+
+            window.open(`https://api.whatsapp.com/send?phone=55${companyPhone}&text=${text}`, '_blank');
+        }
+    </script>
+</body>
+</html>
